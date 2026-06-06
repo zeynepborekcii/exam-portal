@@ -1,0 +1,60 @@
+<main class="login-page">
+  <section class="login-form-side" aria-label="Giriş formu">
+    <div class="login-panel">
+      <div class="brand">
+        <span class="brand-mark">E</span>
+        <div>
+          <h1>EduExamPortal</h1>
+          <p>Öğrenci sınav sistemi</p>
+        </div>
+      </div>
+
+      <p-card>
+        <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" pInputText type="email" autocomplete="email" formControlName="email" />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <small>Geçerli bir e-posta girin.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="password">Şifre</label>
+            <p-password
+              inputId="password"
+              formControlName="password"
+              autocomplete="current-password"
+              [feedback]="false"
+              [toggleMask]="true"
+              styleClass="password-control"
+              inputStyleClass="password-input"
+            />
+            @if (form.controls.password.invalid && form.controls.password.touched) {
+              <small>Şifre alanı zorunludur.</small>
+            }
+          </div>
+
+          @if (errorMessage()) {
+            <p-message severity="error" [text]="errorMessage()!" />
+          }
+
+          <button
+            pButton
+            pRipple
+            type="submit"
+            label="Giriş yap"
+            icon="pi pi-sign-in"
+            [loading]="loading()"
+            [disabled]="loading()"
+            class="login-button"
+          ></button>
+        </form>
+      </p-card>
+    </div>
+  </section>
+
+  <section class="login-visual" aria-hidden="true">
+    <img src="assets/images/login-education.png" alt="" />
+  </section>
+</main>

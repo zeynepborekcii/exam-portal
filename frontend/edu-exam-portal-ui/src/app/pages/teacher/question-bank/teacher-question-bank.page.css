@@ -1,0 +1,137 @@
+.question-bank-page {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p {
+  color: #64748b;
+  margin: 0;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:host ::ng-deep .summary-grid .p-card-content {
+  display: grid;
+  gap: 8px;
+}
+
+.summary-grid span {
+  color: #64748b;
+}
+
+.summary-grid strong {
+  color: #0f766e;
+  font-size: 1.8rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 220px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.question-text {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: #334155;
+  font-weight: 650;
+}
+
+textarea,
+input,
+:host ::ng-deep .p-select {
+  width: 100%;
+}
+
+.options-area {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.options-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h3 {
+  color: #0f172a;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.option-list {
+  display: grid;
+  gap: 10px;
+}
+
+.option-row {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto auto 1fr auto;
+}
+
+.state,
+.table-state {
+  align-items: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.table-state {
+  min-height: 120px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .option-row {
+    grid-template-columns: auto auto 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-row {
+    align-items: stretch;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .option-row > label {
+    align-self: center;
+  }
+
+  .option-row > input {
+    grid-column: 1 / -1;
+  }
+
+  .option-row > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

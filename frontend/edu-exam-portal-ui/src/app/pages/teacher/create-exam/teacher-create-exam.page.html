@@ -1,0 +1,201 @@
+<section class="create-exam-page">
+  <div class="page-title">
+    <h2>Sınav Oluştur</h2>
+    <p>Soru havuzundan rastgele ve tekrarsız sorularla sınav hazırlayın.</p>
+  </div>
+
+  @if (initialLoading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else {
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()!" />
+    }
+
+    @if (successMessage()) {
+      <p-message severity="success" [text]="successMessage()!" />
+    }
+
+    <div class="summary-grid">
+      <p-card><span>Kolay</span><strong>{{ summary().easyCount }}</strong></p-card>
+      <p-card><span>Orta</span><strong>{{ summary().mediumCount }}</strong></p-card>
+      <p-card><span>Zor</span><strong>{{ summary().hardCount }}</strong></p-card>
+      <p-card><span>Toplam</span><strong>{{ summary().totalCount }}</strong></p-card>
+    </div>
+
+    @if (summaryLoading()) {
+      <p-message severity="info" text="Havuz özeti yükleniyor." />
+    }
+
+    <p-card>
+      <div class="form-grid">
+        <div class="field">
+          <label for="course">Ders</label>
+          <p-select
+            inputId="course"
+            [ngModel]="selectedCourseId()"
+            (ngModelChange)="onCourseChange($event)"
+            [options]="courses()"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Ders seçin"
+            appendTo="body"
+          >
+            <ng-template pTemplate="item" let-course>
+              <span>{{ course.name }} ({{ course.code }})</span>
+            </ng-template>
+            <ng-template pTemplate="selectedItem" let-course>
+              @if (course) {
+                <span>{{ course.name }} ({{ course.code }})</span>
+              }
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="field">
+          <label for="sourceDifficulty">Havuz</label>
+          <p-select
+            inputId="sourceDifficulty"
+            [ngModel]="questionSourceDifficulty()"
+            (ngModelChange)="questionSourceDifficulty.set($event)"
+            [options]="sourceDifficultyOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Havuz seçin"
+            appendTo="body"
+          />
+        </div>
+
+        <div class="field">
+          <label for="title">Sınav başlığı</label>
+          <input
+            id="title"
+            pInputText
+            [ngModel]="title()"
+            (ngModelChange)="title.set($event)"
+            placeholder="Örn. 1. Dönem Genel Sınavı"
+          />
+        </div>
+
+        <div class="field">
+          <label for="duration">Süre</label>
+          <input
+            id="duration"
+            pInputText
+            type="number"
+            min="1"
+            [ngModel]="durationMinutes()"
+            (ngModelChange)="durationMinutes.set(+$event)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="startDate">Başlangıç tarihi</label>
+          <input
+            id="startDate"
+            pInputText
+            type="datetime-local"
+            [ngModel]="startDate()"
+            (ngModelChange)="startDate.set($event)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="endDate">Bitiş tarihi</label>
+          <input
+            id="endDate"
+            pInputText
+            type="datetime-local"
+            [ngModel]="endDate()"
+            (ngModelChange)="endDate.set($event)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="questionCount">Soru sayısı</label>
+          <input
+            id="questionCount"
+            pInputText
+            type="number"
+            min="1"
+            [ngModel]="questionCount()"
+            (ngModelChange)="questionCount.set(+$event)"
+          />
+        </div>
+
+        <div class="field description">
+          <label for="description">Açıklama</label>
+          <textarea
+            id="description"
+            pTextarea
+            rows="4"
+            [ngModel]="description()"
+            (ngModelChange)="description.set($event)"
+            placeholder="Sınav açıklamasını yazın"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-plus-circle"
+          label="Sınav oluştur"
+          [loading]="saving()"
+          [disabled]="saving() || !selectedCourseId()"
+          (click)="createExam()"
+        ></button>
+      </div>
+    </p-card>
+
+    @if (generatedExam()) {
+      <p-card>
+        <div class="result-header">
+          <div>
+            <h3>{{ generatedExam()!.title }}</h3>
+            <p>Seçilen soru dağılımı</p>
+          </div>
+          <strong>{{ generatedExam()!.totalQuestionCount }} soru</strong>
+        </div>
+
+        <div class="distribution-grid">
+          <div><span>Kolay</span><strong>{{ generatedExam()!.easyQuestionCount }}</strong></div>
+          <div><span>Orta</span><strong>{{ generatedExam()!.mediumQuestionCount }}</strong></div>
+          <div><span>Zor</span><strong>{{ generatedExam()!.hardQuestionCount }}</strong></div>
+        </div>
+
+        <h3>Seçilen sorular</h3>
+        <p-table [value]="generatedExam()!.selectedQuestions" [tableStyle]="{ 'min-width': '820px' }">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Sıra</th>
+              <th>Zorluk</th>
+              <th>Soru</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-question>
+            <tr>
+              <td>{{ question.orderNo }}</td>
+              <td>
+                <p-tag
+                  [value]="question.difficultyDisplayName"
+                  [severity]="getSeverity(question.difficulty)"
+                />
+              </td>
+              <td>{{ question.text }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3">Seçilen soru bulunmuyor.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-card>
+    } @else {
+      <p-card>
+        <div class="empty-result">Henüz oluşturulmuş sınav bulunmuyor.</div>
+      </p-card>
+    }
+  }
+</section>

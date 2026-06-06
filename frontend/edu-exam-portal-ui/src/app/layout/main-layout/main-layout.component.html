@@ -1,0 +1,58 @@
+<div class="shell" [class.menu-open]="mobileMenuOpen()">
+  <button
+    type="button"
+    class="sidebar-backdrop"
+    aria-label="Menüyü kapat"
+    (click)="closeMobileMenu()"
+  ></button>
+
+  <aside class="sidebar" aria-label="Ana menü">
+    <div class="sidebar-brand">
+      <span>E</span>
+      <strong>EduExamPortal</strong>
+    </div>
+
+    <nav>
+      @for (item of menuItems(); track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMobileMenu()"
+        >
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-bars"
+          class="menu-toggle"
+          [text]="true"
+          [rounded]="true"
+          aria-label="Menüyü aç"
+          (click)="toggleMobileMenu()"
+        ></button>
+        <div>
+          <p>Hoş geldiniz</p>
+          <h1>{{ user()?.fullName }}</h1>
+        </div>
+      </div>
+      <div class="account">
+        <span>{{ user()?.roleDisplayName }}</span>
+        <button pButton type="button" icon="pi pi-sign-out" label="Çıkış yap" severity="secondary" (click)="logout()"></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </section>
+</div>

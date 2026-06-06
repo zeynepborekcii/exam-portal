@@ -1,0 +1,67 @@
+.manager-page {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p {
+  color: #64748b;
+  margin: 0;
+}
+
+.create-form {
+  align-items: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 180px 1.5fr auto;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+label {
+  color: #334155;
+  font-weight: 650;
+}
+
+small {
+  color: #b91c1c;
+}
+
+input,
+textarea {
+  width: 100%;
+}
+
+.state {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 160px;
+}
+
+@media (max-width: 1120px) {
+  .create-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .create-form {
+    grid-template-columns: 1fr;
+  }
+
+  .description {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,51 @@
+<section class="result-detail-page">
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (loading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else if (result()) {
+    <div class="page-title">
+      <h2>{{ result()!.examTitle }}</h2>
+      <p>{{ result()!.courseName }} - {{ result()!.submittedAt | date: 'dd.MM.yyyy HH:mm' }}</p>
+    </div>
+
+    <div class="summary-grid">
+      <p-card><span>Toplam soru</span><strong>{{ result()!.totalQuestionCount }}</strong></p-card>
+      <p-card><span>Doğru</span><strong>{{ result()!.correctCount }}</strong></p-card>
+      <p-card><span>Yanlış</span><strong>{{ result()!.wrongCount }}</strong></p-card>
+      <p-card><span>Boş</span><strong>{{ result()!.blankCount }}</strong></p-card>
+      <p-card><span>Puan</span><strong>{{ result()!.score }}</strong></p-card>
+    </div>
+
+    <p-card>
+      <h3>Soru detayları</h3>
+      <p-table [value]="result()!.questions" [tableStyle]="{ 'min-width': '920px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Sıra</th>
+            <th>Soru</th>
+            <th>Seçtiğiniz cevap</th>
+            <th>Doğru cevap</th>
+            <th>Durum</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-question>
+          <tr>
+            <td>{{ question.orderNo }}</td>
+            <td>{{ question.text }}</td>
+            <td>{{ question.selectedOptionText || '-' }}</td>
+            <td>{{ question.correctOptionText }}</td>
+            <td>
+              <p-tag
+                [value]="getStatusLabel(question.status)"
+                [severity]="getStatusSeverity(question.status)"
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  }
+</section>

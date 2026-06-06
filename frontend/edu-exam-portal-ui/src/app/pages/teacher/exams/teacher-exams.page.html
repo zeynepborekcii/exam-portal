@@ -1,0 +1,207 @@
+<section class="teacher-exams-page">
+  <div class="page-title">
+    <h2>Sınavlar</h2>
+    <p>Oluşturduğunuz sınavları görüntüleyin, detaylarını inceleyin ve yayın durumunu yönetin.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (successMessage()) {
+    <p-message severity="success" [text]="successMessage()!" />
+  }
+
+  <p-card>
+    <div class="section-header">
+      <h3>Sınav listesi</h3>
+      <button
+        pButton
+        type="button"
+        icon="pi pi-refresh"
+        label="Yenile"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="loading()"
+        (click)="loadExams()"
+      ></button>
+    </div>
+
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="exams()" [tableStyle]="{ 'min-width': '1120px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Sınav başlığı</th>
+            <th>Ders</th>
+            <th class="date-cell">Başlangıç tarihi</th>
+            <th class="date-cell">Bitiş tarihi</th>
+            <th class="duration-cell">Süre</th>
+            <th class="count-cell">Soru sayısı</th>
+            <th class="no-wrap">Durum</th>
+            <th class="actions-column">İşlemler</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-exam>
+          <tr>
+            <td>{{ exam.title }}</td>
+            <td>{{ exam.courseName }} ({{ exam.courseCode }})</td>
+            <td class="date-cell">{{ exam.startDate | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td class="date-cell">{{ exam.endDate | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td class="duration-cell">{{ exam.durationMinutes }} dk</td>
+            <td class="count-cell">{{ exam.questionCount }}</td>
+            <td>
+              <p-tag
+                [value]="exam.isPublished ? 'Yayında' : 'Taslak'"
+                [severity]="exam.isPublished ? 'success' : 'secondary'"
+              />
+            </td>
+            <td>
+              <div class="action-buttons exam-actions">
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-eye"
+                  label="Detay"
+                  severity="secondary"
+                  [outlined]="true"
+                  [loading]="detailExamId() === exam.id"
+                  [disabled]="detailLoading() && detailExamId() !== exam.id"
+                  (click)="showDetail(exam.id)"
+                ></button>
+
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-file-pdf"
+                  label="PDF İndir"
+                  severity="help"
+                  [outlined]="true"
+                  [loading]="pdfDownloadExamId() === exam.id"
+                  [disabled]="!!pdfDownloadExamId()"
+                  (click)="downloadPdf(exam)"
+                ></button>
+
+                @if (!exam.isPublished) {
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-send"
+                    label="Yayınla"
+                    [loading]="actionExamId() === exam.id"
+                    [disabled]="!!actionExamId()"
+                    (click)="publishExam(exam)"
+                  ></button>
+                }
+
+                @if (exam.isPublished) {
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-times-circle"
+                    label="Yayından kaldır"
+                    severity="danger"
+                    [outlined]="true"
+                    [loading]="actionExamId() === exam.id"
+                    [disabled]="!!actionExamId()"
+                    (click)="unpublishExam(exam)"
+                  ></button>
+                }
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="8">Henüz oluşturduğunuz sınav bulunmuyor.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+
+  <p-dialog
+    header="Sınav Detayı"
+    [visible]="detailDialogVisible()"
+    (visibleChange)="detailDialogVisible.set($event)"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: 'min(980px, 94vw)' }"
+    [contentStyle]="{ overflow: 'auto' }"
+    styleClass="exam-detail-dialog"
+    (onHide)="closeDetailDialog()"
+  >
+    @if (detailLoading()) {
+      <div class="detail-loading">
+        <p-progress-spinner ariaLabel="Detay yükleniyor" />
+        <p>Sınav detayı yükleniyor...</p>
+      </div>
+    } @else if (detailErrorMessage()) {
+      <p-message severity="error" [text]="detailErrorMessage()!" />
+    } @else if (selectedExam()) {
+      <div class="detail-panel">
+        <div class="detail-header">
+          <div>
+            <h3>{{ selectedExam()!.title }}</h3>
+            <p>{{ selectedExam()!.courseName }} ({{ selectedExam()!.courseCode }})</p>
+          </div>
+          <p-tag
+            [value]="selectedExam()!.isPublished ? 'Yayında' : 'Taslak'"
+            [severity]="selectedExam()!.isPublished ? 'success' : 'secondary'"
+          />
+        </div>
+
+        @if (selectedExam()!.description) {
+          <p class="description">{{ selectedExam()!.description }}</p>
+        }
+
+        <div class="detail-meta-grid">
+          <div><span>Başlangıç</span><strong>{{ selectedExam()!.startDate | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+          <div><span>Bitiş</span><strong>{{ selectedExam()!.endDate | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+          <div><span>Süre</span><strong>{{ selectedExam()!.durationMinutes }} dk</strong></div>
+          <div><span>Toplam soru</span><strong>{{ selectedExam()!.totalQuestionCount }}</strong></div>
+        </div>
+
+        <div class="distribution-grid">
+          <div><span>Kolay</span><strong>{{ selectedExam()!.easyQuestionCount }}</strong></div>
+          <div><span>Orta</span><strong>{{ selectedExam()!.mediumQuestionCount }}</strong></div>
+          <div><span>Zor</span><strong>{{ selectedExam()!.hardQuestionCount }}</strong></div>
+          <div><span>Toplam</span><strong>{{ selectedExam()!.totalQuestionCount }}</strong></div>
+        </div>
+
+        <div class="questions-header">
+          <h3>Seçilen sorular</h3>
+        </div>
+
+        <p-table [value]="selectedExam()!.questions" [tableStyle]="{ 'min-width': '760px' }">
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="count-cell">Sıra</th>
+              <th>Soru</th>
+              <th class="no-wrap">Zorluk</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-question>
+            <tr>
+              <td class="count-cell">{{ question.orderNo }}</td>
+              <td>{{ question.text }}</td>
+              <td>
+                <p-tag
+                  [value]="question.difficultyDisplayName"
+                  [severity]="getDifficultySeverity(question.difficulty)"
+                />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="3">Bu sınavda seçili soru bulunmuyor.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    }
+  </p-dialog>
+</section>

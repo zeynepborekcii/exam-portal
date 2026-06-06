@@ -1,0 +1,45 @@
+.dashboard {
+  display: grid;
+  gap: 20px;
+}
+
+h2 {
+  color: #0f172a;
+  font-size: 1.55rem;
+  margin: 0 0 6px;
+}
+
+p {
+  color: #64748b;
+  margin: 0;
+}
+
+.status-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+article {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+span {
+  color: #64748b;
+}
+
+strong {
+  color: #0f766e;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}

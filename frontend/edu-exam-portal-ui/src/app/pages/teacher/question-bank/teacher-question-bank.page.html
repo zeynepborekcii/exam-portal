@@ -1,0 +1,160 @@
+<section class="question-bank-page">
+  <div class="page-title">
+    <h2>Soru Havuzu</h2>
+    <p>Kendi derslerinize soru ekleyin ve zorluk havuzlarını yönetin.</p>
+  </div>
+
+  @if (initialLoading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else {
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()!" />
+    }
+
+    @if (successMessage()) {
+      <p-message severity="success" [text]="successMessage()!" />
+    }
+
+    <div class="summary-grid">
+      <p-card><span>Kolay soru</span><strong>{{ summary().easyCount }}</strong></p-card>
+      <p-card><span>Orta soru</span><strong>{{ summary().mediumCount }}</strong></p-card>
+      <p-card><span>Zor soru</span><strong>{{ summary().hardCount }}</strong></p-card>
+      <p-card><span>Toplam soru</span><strong>{{ summary().totalCount }}</strong></p-card>
+    </div>
+
+    <p-card>
+      <div class="form-grid">
+        <div class="field">
+          <label for="course">Ders</label>
+          <p-select
+            inputId="course"
+            [ngModel]="selectedCourseId()"
+            (ngModelChange)="onCourseChange($event)"
+            [options]="courses()"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Ders seçin"
+            appendTo="body"
+          >
+            <ng-template pTemplate="item" let-course>
+              <span>{{ course.name }} ({{ course.code }})</span>
+            </ng-template>
+            <ng-template pTemplate="selectedItem" let-course>
+              @if (course) {
+                <span>{{ course.name }} ({{ course.code }})</span>
+              }
+            </ng-template>
+          </p-select>
+        </div>
+
+        <div class="field">
+          <label for="difficulty">Zorluk seviyesi</label>
+          <p-select
+            inputId="difficulty"
+            [ngModel]="selectedDifficulty()"
+            (ngModelChange)="onDifficultyChange($event)"
+            [options]="difficultyOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Zorluk seçin"
+            appendTo="body"
+          />
+        </div>
+
+        <div class="field question-text">
+          <label for="questionText">Soru metni</label>
+          <textarea
+            id="questionText"
+            pTextarea
+            rows="4"
+            [ngModel]="questionText()"
+            (ngModelChange)="questionText.set($event)"
+            placeholder="Soru metnini yazın"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="options-area">
+        <div class="options-header">
+          <h3>Seçenekler</h3>
+          <button pButton type="button" icon="pi pi-plus" label="Seçenek ekle" severity="secondary" (click)="addOption()"></button>
+        </div>
+
+        <div class="option-list">
+          @for (option of options(); track option.id) {
+            <div class="option-row">
+              <p-radioButton
+                name="correctOption"
+                [value]="option.id"
+                [ngModel]="correctOptionId()"
+                (ngModelChange)="correctOptionId.set($event)"
+                [inputId]="'option-' + option.id"
+              />
+              <label [for]="'option-' + option.id">Doğru</label>
+              <input
+                pInputText
+                [ngModel]="option.text"
+                (ngModelChange)="updateOptionText(option.id, $event)"
+                placeholder="Seçenek metni"
+              />
+              @if (options().length > 2) {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-trash"
+                  severity="danger"
+                  [outlined]="true"
+                  aria-label="Seçeneği sil"
+                  (click)="removeOption(option.id)"
+                ></button>
+              }
+            </div>
+          }
+        </div>
+
+        <button
+          pButton
+          type="button"
+          icon="pi pi-save"
+          label="Kaydet"
+          [loading]="saving()"
+          [disabled]="saving() || !selectedCourseId() || !selectedDifficulty()"
+          (click)="saveQuestion()"
+        ></button>
+      </div>
+    </p-card>
+
+    <p-card>
+      <h3>Soru listesi</h3>
+      @if (questionsLoading()) {
+        <div class="table-state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+      } @else {
+        <p-table [value]="questions()" [tableStyle]="{ 'min-width': '900px' }">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Ders</th>
+              <th>Zorluk</th>
+              <th>Soru</th>
+              <th>Doğru cevap</th>
+              <th>Oluşturma tarihi</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-question>
+            <tr>
+              <td>{{ question.courseName }} ({{ question.courseCode }})</td>
+              <td><p-tag [value]="question.difficultyDisplayName" /></td>
+              <td>{{ question.text }}</td>
+              <td>{{ getCorrectOptionText(question) }}</td>
+              <td>{{ question.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="5">{{ selectedCourseId() ? 'Bu filtrelerde soru bulunmuyor.' : 'Önce ders seçin.' }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      }
+    </p-card>
+  }
+</section>

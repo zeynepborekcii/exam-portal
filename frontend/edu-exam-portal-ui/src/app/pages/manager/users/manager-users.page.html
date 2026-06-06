@@ -1,0 +1,85 @@
+<section class="manager-page">
+  <div class="page-title">
+    <h2>{{ title() }}</h2>
+    <p>{{ title() }} listesini görüntüleyin ve yeni kayıt oluşturun.</p>
+  </div>
+
+  <p-card>
+    <form [formGroup]="form" (ngSubmit)="save()" class="create-form">
+      <div class="field">
+        <label for="fullName">Ad soyad</label>
+        <input id="fullName" pInputText formControlName="fullName" />
+        @if (form.controls.fullName.invalid && form.controls.fullName.touched) {
+          <small>Ad soyad en az 3 karakter olmalıdır.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">E-posta</label>
+        <input id="email" pInputText type="email" formControlName="email" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small>Geçerli bir e-posta girin.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Şifre</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="password-control"
+          inputStyleClass="password-input"
+        />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small>Şifre en az 8 karakter olmalıdır.</small>
+        }
+      </div>
+
+      <button pButton type="submit" icon="pi pi-save" label="Kaydet" [loading]="saving()" [disabled]="saving()"></button>
+    </form>
+  </p-card>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (successMessage()) {
+    <p-message severity="success" [text]="successMessage()!" />
+  }
+
+  <p-card>
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="users()" [tableStyle]="{ 'min-width': '720px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Ad soyad</th>
+            <th>E-posta</th>
+            <th>Rol</th>
+            <th>Durum</th>
+            <th>Oluşturma tarihi</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-user>
+          <tr>
+            <td>{{ user.fullName }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.roleDisplayName }}</td>
+            <td>
+              <p-tag [severity]="user.isActive ? 'success' : 'danger'" [value]="user.isActive ? 'Aktif' : 'Pasif'" />
+            </td>
+            <td>{{ user.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5">{{ emptyText() }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</section>

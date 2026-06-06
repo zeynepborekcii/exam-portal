@@ -1,0 +1,62 @@
+<section class="results-page">
+  <div class="page-title">
+    <h2>Sonuçlar</h2>
+    <p>Kendi sınavlarınıza ait teslim edilmiş öğrenci sonuçları.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  <p-card>
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="results()" [tableStyle]="{ 'min-width': '1060px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Öğrenci</th>
+            <th>E-posta</th>
+            <th>Sınav</th>
+            <th>Ders</th>
+            <th>Doğru</th>
+            <th>Yanlış</th>
+            <th>Boş</th>
+            <th>Puan</th>
+            <th>Teslim tarihi</th>
+            <th>Detay</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-result>
+          <tr>
+            <td>{{ result.studentFullName }}</td>
+            <td>{{ result.studentEmail }}</td>
+            <td>{{ result.examTitle }}</td>
+            <td>{{ result.courseName }}</td>
+            <td>{{ result.correctCount }}</td>
+            <td>{{ result.wrongCount }}</td>
+            <td>{{ result.blankCount }}</td>
+            <td>{{ result.score }}</td>
+            <td>{{ result.submittedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td>
+              <button
+                pButton
+                type="button"
+                icon="pi pi-eye"
+                label="Detay"
+                severity="secondary"
+                [outlined]="true"
+                (click)="openDetail(result)"
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="10">Henüz sınav sonucu bulunmuyor.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</section>

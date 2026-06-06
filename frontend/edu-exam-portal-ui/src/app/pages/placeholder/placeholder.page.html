@@ -1,0 +1,14 @@
+<section class="page">
+  <div class="page-header">
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+  </div>
+
+  @if (loading) {
+    <div class="state">Yükleniyor...</div>
+  } @else if (errorMessage) {
+    <div class="state error">{{ errorMessage }}</div>
+  } @else if (items.length === 0) {
+    <div class="state">Bu sayfa oluşturuldu. Veri akışı eklendiğinde içerik burada listelenecek.</div>
+  }
+</section>

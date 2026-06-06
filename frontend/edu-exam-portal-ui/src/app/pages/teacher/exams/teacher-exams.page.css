@@ -1,0 +1,190 @@
+.teacher-exams-page {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p,
+.detail-header p,
+.description {
+  color: #64748b;
+  margin: 0;
+}
+
+.section-header,
+.detail-header {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.detail-panel {
+  display: grid;
+  gap: 16px;
+}
+
+h3 {
+  color: #0f172a;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions-column {
+  min-width: 360px;
+}
+
+.exam-actions {
+  min-width: 340px;
+}
+
+.date-cell,
+.duration-cell,
+.count-cell {
+  white-space: nowrap;
+}
+
+.state {
+  align-items: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.detail-loading {
+  align-items: center;
+  color: #64748b;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  min-height: 240px;
+  text-align: center;
+}
+
+.detail-loading p {
+  font-weight: 700;
+  margin: 0;
+}
+
+.detail-meta-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.detail-meta-grid div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.detail-meta-grid span {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.detail-meta-grid strong {
+  color: #0f2a43;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.distribution-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 16px 0 18px;
+}
+
+.distribution-grid div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.distribution-grid span {
+  color: #64748b;
+}
+
+.distribution-grid strong {
+  color: #0f766e;
+  font-size: 1.8rem;
+}
+
+.description {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  line-height: 1.55;
+  margin-top: -4px;
+  padding: 12px 14px;
+}
+
+.questions-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+:host ::ng-deep .exam-detail-dialog .p-dialog-content {
+  padding-top: 0.25rem;
+}
+
+:host ::ng-deep .exam-detail-dialog .p-dialog-header {
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1rem;
+}
+
+:host ::ng-deep .exam-detail-dialog .p-dialog-title {
+  color: #0f172a;
+  font-weight: 850;
+}
+
+@media (max-width: 900px) {
+  .section-header,
+  .detail-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .detail-meta-grid,
+  .distribution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions-column,
+  .exam-actions {
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .detail-meta-grid,
+  .distribution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-meta-grid strong {
+    white-space: normal;
+  }
+}

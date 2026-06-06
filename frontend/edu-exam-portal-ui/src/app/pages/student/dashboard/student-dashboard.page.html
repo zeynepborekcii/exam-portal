@@ -1,0 +1,20 @@
+<section class="student-page">
+  <div class="page-title">
+    <h2>Öğrenci Paneli</h2>
+    <p>Derslerinizi, yayınlanan sınavlarınızı ve açıklanan sonuçlarınızı buradan takip edin.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (loading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else if (dashboard()) {
+    <div class="summary-grid">
+      <p-card><i class="pi pi-book"></i><span>Derslerim</span><strong>{{ dashboard()!.totalCourseCount }}</strong></p-card>
+      <p-card><i class="pi pi-file-edit"></i><span>Yayınlanan sınavlar</span><strong>{{ dashboard()!.publishedExamCount }}</strong></p-card>
+      <p-card><i class="pi pi-chart-bar"></i><span>Açıklanan sonuçlar</span><strong>{{ dashboard()!.publishedResultCount }}</strong></p-card>
+    </div>
+  }
+</section>

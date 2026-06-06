@@ -1,0 +1,35 @@
+.page {
+  display: grid;
+  gap: 18px;
+}
+
+.page-header {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+h2 {
+  color: #0f172a;
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+
+p {
+  color: #64748b;
+  margin: 0;
+}
+
+.state {
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #475569;
+  padding: 22px;
+}
+
+.error {
+  border-color: #fecaca;
+  color: #b91c1c;
+}

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EduExamPortal.API/EduExamPortal.API.csproj" />
+    <Project Path="src/EduExamPortal.Application/EduExamPortal.Application.csproj" />
+    <Project Path="src/EduExamPortal.Domain/EduExamPortal.Domain.csproj" />
+    <Project Path="src/EduExamPortal.Infrastructure/EduExamPortal.Infrastructure.csproj" />
+    <Project Path="src/EduExamPortal.Shared/EduExamPortal.Shared.csproj" />
+  </Folder>
+</Solution>

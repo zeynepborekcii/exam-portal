@@ -1,0 +1,78 @@
+<section class="manager-page">
+  <div class="page-title">
+    <h2>Dersler</h2>
+    <p>Ders listesini görüntüleyin ve yeni ders oluşturun.</p>
+  </div>
+
+  <p-card>
+    <form [formGroup]="form" (ngSubmit)="save()" class="create-form">
+      <div class="field">
+        <label for="name">Ders adı</label>
+        <input id="name" pInputText formControlName="name" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <small>Ders adı en az 2 karakter olmalıdır.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="code">Ders kodu</label>
+        <input id="code" pInputText formControlName="code" />
+        @if (form.controls.code.invalid && form.controls.code.touched) {
+          <small>Ders kodu en az 2 karakter olmalıdır.</small>
+        }
+      </div>
+
+      <div class="field description">
+        <label for="description">Açıklama</label>
+        <textarea id="description" pTextarea rows="2" formControlName="description"></textarea>
+        @if (form.controls.description.invalid && form.controls.description.touched) {
+          <small>Açıklama en fazla 500 karakter olabilir.</small>
+        }
+      </div>
+
+      <button pButton type="submit" icon="pi pi-save" label="Kaydet" [loading]="saving()" [disabled]="saving()"></button>
+    </form>
+  </p-card>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (successMessage()) {
+    <p-message severity="success" [text]="successMessage()!" />
+  }
+
+  <p-card>
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="courses()" [tableStyle]="{ 'min-width': '780px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Ders adı</th>
+            <th>Kod</th>
+            <th>Açıklama</th>
+            <th>Durum</th>
+            <th>Oluşturma tarihi</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-course>
+          <tr>
+            <td>{{ course.name }}</td>
+            <td>{{ course.code }}</td>
+            <td>{{ course.description || '-' }}</td>
+            <td>
+              <p-tag [severity]="course.isActive ? 'success' : 'danger'" [value]="course.isActive ? 'Aktif' : 'Pasif'" />
+            </td>
+            <td>{{ course.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="5">Henüz ders kaydı yok.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</section>

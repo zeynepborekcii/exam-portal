@@ -1,0 +1,133 @@
+<section class="exam-detail-page">
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  @if (successMessage()) {
+    <p-message severity="success" [text]="successMessage()!" />
+  }
+
+  @if (loading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else if (detail()) {
+    <div class="page-title">
+      <div>
+        <h2>{{ detail()!.title }}</h2>
+        <p>{{ detail()!.courseName }} ({{ detail()!.courseCode }})</p>
+      </div>
+      <p-tag [value]="getStatusLabel(detail()!.status)" />
+    </div>
+
+    <p-card>
+      <div class="meta-grid">
+        <div><span>Başlangıç</span><strong>{{ detail()!.startDate | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+        <div><span>Bitiş</span><strong>{{ detail()!.endDate | date: 'dd.MM.yyyy HH:mm' }}</strong></div>
+        <div><span>Süre</span><strong>{{ detail()!.durationMinutes }} dk</strong></div>
+        <div><span>Cevaplanan</span><strong>{{ answeredCount() }} / {{ totalQuestionCount() }}</strong></div>
+        @if (detail()!.actualExpireAt) {
+          <div><span>Sınavın bitmesine kalan süre</span><strong>{{ remainingText() }}</strong></div>
+        }
+      </div>
+
+      @if (detail()!.questions.length > 0) {
+        <p-message
+          severity="info"
+          text="Bu sınav en geç erişim bitiş saatinde kapanır. Geç giriş yapılırsa kalan süre azalır."
+        />
+      }
+
+      @if (detail()!.isDurationShortened) {
+        <p-message
+          severity="warn"
+          text="Dikkat: Sınava geç başladığınız için süreniz genel sınav bitiş saatine göre kısaltılmıştır."
+        />
+      }
+
+      @if (detail()!.description) {
+        <p class="description">{{ detail()!.description }}</p>
+      }
+
+      @if (detail()!.status === 'Submitted') {
+        <p-message severity="info" text="Bu sınav teslim edilmiş. Sonucunuzu Sonuçlarım sayfasından görebilirsiniz." />
+      } @else if (detail()!.canEnterWaitingRoom && detail()!.questions.length === 0) {
+        <div class="waiting-room">
+          <h3>Bekleme Alanı</h3>
+          <p>Sınavın başlamasına {{ waitingSeconds() }} saniye kaldı.</p>
+          @if (starting()) {
+            <p-progress-spinner ariaLabel="Sınav başlatılıyor" />
+          }
+        </div>
+      } @else if (detail()!.canStartExam && detail()!.status === 'NotStarted' && detail()!.questions.length === 0) {
+        <button
+          pButton
+          type="button"
+          icon="pi pi-play"
+          label="Sınava Gir"
+          [loading]="starting()"
+          [disabled]="starting()"
+          (click)="startExam()"
+        ></button>
+      } @else if (!detail()!.canStartExam && detail()!.questions.length === 0) {
+        <p-message severity="warn" text="Bu sınav şu anda erişime açık değil." />
+      }
+    </p-card>
+
+    @if (detail()!.questions.length > 0) {
+      <div class="question-list">
+        @for (question of detail()!.questions; track question.questionId) {
+          <p-card>
+            <div class="question-header">
+              <h3>{{ question.orderNo }}. Soru</h3>
+              @if (savedAnswers()[question.questionId]) {
+                <p-tag value="Kaydedildi" severity="success" />
+              }
+            </div>
+            <p class="question-text">{{ question.text }}</p>
+
+            <div class="option-list">
+              @for (option of question.options; track option.optionId) {
+                <div class="option-row">
+                  <p-radioButton
+                    [name]="'question-' + question.questionId"
+                    [value]="option.optionId"
+                    [ngModel]="selectedAnswers()[question.questionId]"
+                    (ngModelChange)="selectAnswer(question.questionId, $event)"
+                    [inputId]="question.questionId + '-' + option.optionId"
+                    [disabled]="expired() || submitting()"
+                  />
+                  <label [for]="question.questionId + '-' + option.optionId">{{ option.text }}</label>
+                </div>
+              }
+            </div>
+
+            <button
+              pButton
+              type="button"
+              icon="pi pi-save"
+              label="Cevabı Kaydet"
+              [loading]="savingQuestionId() === question.questionId"
+              [disabled]="expired() || submitting() || !selectedAnswers()[question.questionId]"
+              (click)="saveAnswer(question)"
+            ></button>
+          </p-card>
+        }
+      </div>
+
+      <div class="submit-bar">
+        @if (expired()) {
+          <p-message severity="warn" text="Sınav süreniz dolduğu için sınavınız otomatik teslim ediliyor." />
+        }
+        <button
+          pButton
+          type="button"
+          icon="pi pi-check-circle"
+          label="Teslim Et"
+          severity="success"
+          [loading]="submitting()"
+          [disabled]="submitting() || expired()"
+          (click)="submitExam()"
+        ></button>
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,6 @@
+@EduExamPortal.API_HostAddress = http://localhost:5243
+
+GET {{EduExamPortal.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

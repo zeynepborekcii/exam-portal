@@ -1,0 +1,35 @@
+<section class="teacher-dashboard">
+  <div class="page-title">
+    <h2>Öğretmen Paneli</h2>
+    <p>Size atanmış dersler ve sınav süreçleri için özet alanı</p>
+  </div>
+
+  @if (loading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  } @else if (dashboard()) {
+    <div class="summary-grid">
+      <p-card>
+        <i class="pi pi-book"></i>
+        <span>Toplam ders</span>
+        <strong>{{ dashboard()!.totalCourseCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-question-circle"></i>
+        <span>Toplam soru</span>
+        <strong>{{ dashboard()!.totalQuestionCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-file-edit"></i>
+        <span>Toplam sınav</span>
+        <strong>{{ dashboard()!.totalExamCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-send"></i>
+        <span>Yayındaki sınav</span>
+        <strong>{{ dashboard()!.publishedExamCount }}</strong>
+      </p-card>
+    </div>
+  }
+</section>

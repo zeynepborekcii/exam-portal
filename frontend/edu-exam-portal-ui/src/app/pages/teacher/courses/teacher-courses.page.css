@@ -1,0 +1,21 @@
+.teacher-courses {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p {
+  color: #64748b;
+  margin: 0;
+}
+
+.state {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 160px;
+}

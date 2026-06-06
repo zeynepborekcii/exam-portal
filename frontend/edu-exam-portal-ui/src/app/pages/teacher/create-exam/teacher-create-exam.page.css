@@ -1,0 +1,137 @@
+.create-exam-page {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p,
+.result-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.summary-grid,
+.distribution-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:host ::ng-deep .summary-grid .p-card-content {
+  display: grid;
+  gap: 8px;
+}
+
+.summary-grid span,
+.distribution-grid span {
+  color: #64748b;
+}
+
+.summary-grid strong,
+.distribution-grid strong {
+  color: #0f766e;
+  font-size: 1.8rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.description {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: #334155;
+  font-weight: 650;
+}
+
+textarea,
+input,
+:host ::ng-deep .p-select {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.result-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.result-header h3,
+h3 {
+  color: #0f172a;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.distribution-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.distribution-grid div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+}
+
+.state,
+.empty-result {
+  align-items: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  display: flex;
+  justify-content: center;
+  min-height: 140px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .distribution-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-header,
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid strong,
+  .distribution-grid strong {
+    font-size: 1.45rem;
+  }
+
+  .actions button,
+  .result-header button {
+    width: 100%;
+  }
+}

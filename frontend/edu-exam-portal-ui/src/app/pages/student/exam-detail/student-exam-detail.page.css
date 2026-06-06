@@ -1,0 +1,151 @@
+.exam-detail-page {
+  display: grid;
+  gap: 16px;
+}
+
+.page-title,
+.question-header,
+.submit-bar {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.page-title h2 {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+}
+
+.page-title p,
+.description,
+.meta-grid span {
+  color: #64748b;
+  margin: 0;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.meta-grid div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.meta-grid strong {
+  color: #0f2a43;
+  overflow-wrap: break-word;
+}
+
+.question-list,
+.option-list {
+  display: grid;
+  gap: 12px;
+}
+
+.waiting-room {
+  align-items: center;
+  background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  min-height: 180px;
+  padding: 24px;
+  text-align: center;
+}
+
+.waiting-room p {
+  color: #0f766e;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+h3 {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.question-text {
+  color: #0f172a;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 12px 0;
+  overflow-wrap: break-word;
+}
+
+.option-row {
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  gap: 10px;
+  line-height: 1.45;
+  min-width: 0;
+  padding: 12px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.option-row:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.option-row label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.state {
+  align-items: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  min-height: 180px;
+}
+
+@media (max-width: 900px) {
+  .page-title,
+  .submit-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title h2 {
+    font-size: 1.22rem;
+  }
+
+  .question-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .waiting-room {
+    padding: 12px;
+  }
+
+  .option-row {
+    gap: 8px;
+  }
+}

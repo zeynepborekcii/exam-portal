@@ -1,0 +1,176 @@
+<section class="assignments-page">
+  <div class="page-title">
+    <h2>Ders Atamaları</h2>
+    <p>Öğretmenleri ve öğrencileri seçili derse atayın.</p>
+  </div>
+
+  @if (initialLoading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else {
+    @if (errorMessage()) {
+      <p-message severity="error" [text]="errorMessage()!" />
+    }
+
+    @if (successMessage()) {
+      <p-message severity="success" [text]="successMessage()!" />
+    }
+
+    <p-card>
+      <div class="selection-grid">
+        <div class="field">
+          <label for="course">Ders seçimi</label>
+          <p-select
+            inputId="course"
+            [ngModel]="selectedCourseId()"
+            (ngModelChange)="onCourseChange($event)"
+            [options]="activeCourses()"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Ders seçin"
+            appendTo="body"
+          >
+            <ng-template pTemplate="item" let-course>
+              <span>{{ course.name }} ({{ course.code }})</span>
+            </ng-template>
+            <ng-template pTemplate="selectedItem" let-course>
+              @if (course) {
+                <span>{{ course.name }} ({{ course.code }})</span>
+              }
+            </ng-template>
+          </p-select>
+        </div>
+
+        @if (selectedCourse()) {
+          <div class="selected-course">
+            <span>Seçilen ders</span>
+            <strong>{{ selectedCourse()!.name }} - {{ selectedCourse()!.code }}</strong>
+          </div>
+        }
+      </div>
+    </p-card>
+
+    <div class="assignment-grid">
+      <p-card>
+        <div class="assignment-panel">
+          <h3>Öğretmen atama</h3>
+          <div class="field">
+            <label for="teacher">Öğretmen</label>
+            <p-select
+              inputId="teacher"
+              [ngModel]="selectedTeacherId()"
+              (ngModelChange)="selectedTeacherId.set($event)"
+              [options]="activeTeachers()"
+              optionLabel="fullName"
+              optionValue="id"
+              placeholder="Öğretmen seçin"
+              appendTo="body"
+              [disabled]="!selectedCourseId()"
+            />
+          </div>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-user-plus"
+            label="Öğretmen ata"
+            [loading]="assigningTeacher()"
+            [disabled]="!selectedCourseId() || !selectedTeacherId() || assigningTeacher()"
+            (click)="assignTeacher()"
+          ></button>
+        </div>
+      </p-card>
+
+      <p-card>
+        <div class="assignment-panel">
+          <h3>Öğrenci atama</h3>
+          <div class="field">
+            <label for="student">Öğrenci</label>
+            <p-select
+              inputId="student"
+              [ngModel]="selectedStudentId()"
+              (ngModelChange)="selectedStudentId.set($event)"
+              [options]="activeStudents()"
+              optionLabel="fullName"
+              optionValue="id"
+              placeholder="Öğrenci seçin"
+              appendTo="body"
+              [disabled]="!selectedCourseId()"
+            />
+          </div>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-user-plus"
+            label="Öğrenci ata"
+            [loading]="assigningStudent()"
+            [disabled]="!selectedCourseId() || !selectedStudentId() || assigningStudent()"
+            (click)="assignStudent()"
+          ></button>
+        </div>
+      </p-card>
+    </div>
+
+    <div class="tables-grid">
+      <p-card>
+        <h3>Atanmış öğretmenler</h3>
+        @if (assignmentsLoading()) {
+          <div class="table-state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+        } @else {
+          <p-table [value]="assignedTeachers()" [tableStyle]="{ 'min-width': '620px' }">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Ad soyad</th>
+                <th>E-posta</th>
+                <th>Durum</th>
+                <th>Atama tarihi</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-teacher>
+              <tr>
+                <td>{{ teacher.fullName }}</td>
+                <td>{{ teacher.email }}</td>
+                <td><p-tag [severity]="teacher.isActive ? 'success' : 'danger'" [value]="teacher.isActive ? 'Aktif' : 'Pasif'" /></td>
+                <td>{{ teacher.assignedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4">{{ selectedCourseId() ? 'Bu derse atanmış öğretmen yok.' : 'Önce ders seçin.' }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        }
+      </p-card>
+
+      <p-card>
+        <h3>Atanmış öğrenciler</h3>
+        @if (assignmentsLoading()) {
+          <div class="table-state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+        } @else {
+          <p-table [value]="assignedStudents()" [tableStyle]="{ 'min-width': '620px' }">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Ad soyad</th>
+                <th>E-posta</th>
+                <th>Durum</th>
+                <th>Atama tarihi</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-student>
+              <tr>
+                <td>{{ student.fullName }}</td>
+                <td>{{ student.email }}</td>
+                <td><p-tag [severity]="student.isActive ? 'success' : 'danger'" [value]="student.isActive ? 'Aktif' : 'Pasif'" /></td>
+                <td>{{ student.assignedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4">{{ selectedCourseId() ? 'Bu derse atanmış öğrenci yok.' : 'Önce ders seçin.' }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        }
+      </p-card>
+    </div>
+  }
+</section>

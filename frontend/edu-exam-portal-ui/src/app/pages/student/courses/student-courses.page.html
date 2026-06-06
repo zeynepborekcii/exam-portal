@@ -1,0 +1,40 @@
+<section class="student-page">
+  <div class="page-title">
+    <h2>Derslerim</h2>
+    <p>Size atanmış aktif dersler burada listelenir.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  <p-card>
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="courses()" [tableStyle]="{ 'min-width': '760px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Ders adı</th>
+            <th>Ders kodu</th>
+            <th>Açıklama</th>
+            <th>Atanma tarihi</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-course>
+          <tr>
+            <td>{{ course.name }}</td>
+            <td>{{ course.code }}</td>
+            <td>{{ course.description || '-' }}</td>
+            <td>{{ course.assignedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="4">Henüz size atanmış ders bulunmuyor.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</section>

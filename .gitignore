@@ -1,0 +1,37 @@
+node_modules/
+bin/
+obj/
+.vs/
+.vscode/
+dist/
+.angular/
+*.user
+*.suo
+*.log
+.env
+appsettings.Development.json
+appsettings.Production.json
+
+# Visual Studio
+*.rsuser
+*.sln.docstates
+
+# Rider
+.idea/
+.git-nested-backup/
+frontend/edu-exam-portal-ui/.git-nested-backup/
+
+# Angular
+frontend/edu-exam-portal-ui/node_modules/
+frontend/edu-exam-portal-ui/dist/
+frontend/edu-exam-portal-ui/.angular/
+frontend/edu-exam-portal-ui/.vscode/
+
+# .NET
+**/bin/
+**/obj/
+
+# Secrets
+secrets.json
+*.pfx
+*.key

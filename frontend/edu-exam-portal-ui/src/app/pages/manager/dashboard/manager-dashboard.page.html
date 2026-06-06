@@ -1,0 +1,35 @@
+<section class="manager-dashboard">
+  <div class="page-title">
+    <h2>Müdür Paneli</h2>
+    <p>Okul geneli kullanıcı ve ders özetleri</p>
+  </div>
+
+  @if (loading()) {
+    <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+  } @else if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  } @else if (dashboard()) {
+    <div class="summary-grid">
+      <p-card>
+        <i class="pi pi-users"></i>
+        <span>Toplam öğretmen</span>
+        <strong>{{ dashboard()!.totalTeacherCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-graduation-cap"></i>
+        <span>Toplam öğrenci</span>
+        <strong>{{ dashboard()!.totalStudentCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-book"></i>
+        <span>Toplam ders</span>
+        <strong>{{ dashboard()!.totalCourseCount }}</strong>
+      </p-card>
+      <p-card>
+        <i class="pi pi-file-edit"></i>
+        <span>Toplam sınav</span>
+        <strong>{{ dashboard()!.totalExamCount }}</strong>
+      </p-card>
+    </div>
+  }
+</section>

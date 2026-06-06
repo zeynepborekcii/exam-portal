@@ -1,0 +1,86 @@
+<section class="student-page">
+  <div class="page-title">
+    <h2>Sınavlarım</h2>
+    <p>Size atanmış derslerde yayınlanan sınavlar burada listelenir.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" />
+  }
+
+  <p-card>
+    @if (loading()) {
+      <div class="state"><p-progress-spinner ariaLabel="Yükleniyor" /></div>
+    } @else {
+      <p-table [value]="exams()" [tableStyle]="{ 'min-width': '980px' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Sınav başlığı</th>
+            <th>Ders</th>
+            <th>Başlangıç tarihi</th>
+            <th>Bitiş tarihi</th>
+            <th>Süre</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-exam>
+          <tr>
+            <td>{{ exam.title }}</td>
+            <td>{{ exam.courseName }} ({{ exam.courseCode }})</td>
+            <td>{{ exam.startDate | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td>{{ exam.endDate | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td>{{ exam.durationMinutes }} dk</td>
+            <td>
+              <p-tag [value]="getStatusLabel(exam.status)" [severity]="getStatusSeverity(exam.status)" />
+            </td>
+            <td>
+              @if (exam.canEnterWaitingRoom) {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-hourglass"
+                  label="Bekleme Alanına Gir"
+                  severity="warn"
+                  (click)="openExam(exam)"
+                ></button>
+              } @else if (exam.canStartExam && exam.status === 'NotStarted') {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-play"
+                  label="Sınava Gir"
+                  (click)="openExam(exam)"
+                ></button>
+              } @else if (exam.status === 'InProgress') {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-arrow-right"
+                  label="Devam Et"
+                  severity="info"
+                  (click)="openExam(exam)"
+                ></button>
+              } @else if (exam.status === 'Submitted' && exam.canViewResult && exam.studentExamId) {
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-chart-bar"
+                  label="Sonucu Gör"
+                  severity="secondary"
+                  [outlined]="true"
+                  (click)="openResult(exam)"
+                ></button>
+              }
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7">Henüz yayınlanmış sınavınız bulunmuyor.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</section>
